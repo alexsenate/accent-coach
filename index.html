@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Accent Coach</title>
+<meta name="claude:search" content="A pronunciation trainer for Spanish speakers learning English. You say a word into the microphone and it measures the recording — energy, pitch, friction and vowel formants — to tell you which sound went wrong, with the commonest culprit being a dropped word-final consonant. It plays the word back, shows your energy curve against the shape to aim for, charts your vowels against English targets, and drills thirteen interference patterns from final stops to schwa. Installs on an iPhone from Safari as a home-screen app.">
+<meta name="description" content="Say a word, see which sound went wrong, and drill it. Built around the pronunciation patterns Spanish pushes English learners toward.">
+<meta name="theme-color" content="#0f6b6b" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0e1514" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Accent">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="icon" href="icons/icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <h1>Accent Coach</h1>
+    <div class="streak" id="streak">start with any word</div>
+  </header>
+
+  <main class="screen" id="screen-practice" role="tabpanel" aria-label="Practise"></main>
+  <main class="screen" id="screen-modules" role="tabpanel" aria-label="Patterns" hidden></main>
+  <main class="screen" id="screen-progress" role="tabpanel" aria-label="Progress" hidden></main>
+
+  <nav class="tabbar" id="tabbar" role="tablist" aria-label="Sections"></nav>
+</div>
+
+<script type="module" src="js/main.js"></script>
+<script>
+// Offline support, for the installed app. Service workers are blocked in some
+// embeddings, so registering is best-effort and the app never depends on it.
+if ('serviceWorker' in navigator && location.protocol === 'https:' && window.self === window.top) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('sw.js').catch(() => {});
+  });
+}
+</script>
+</body>
+</html>
